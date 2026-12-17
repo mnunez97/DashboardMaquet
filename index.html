@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900 font-[Arial,sans-serif]">
+    <main class="max-w-7xl mx-auto px-8 py-8">
+        <header class="mb-8">
+            <h1 class="text-2xl font-bold">Dashboard</h1>
+            <p class="text-sm text-gray-600 mt-1">Bienvenido de nuevo, admin.</p>
+        </header>
+
+        <!-- Tarjetas de estadísticas -->
+        <section class="grid grid-cols-4 gap-6 mb-8" aria-label="Estadísticas generales">
+            <article class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="text-sm text-gray-500 font-medium">Usuarios Totales</h2>
+                    <span class="rounded-full bg-green-100 text-green-800 px-2 py-0.5 text-xs font-medium">+12%</span>
+                </div>
+                <p class="text-3xl font-bold">8,249</p>
+                <p class="text-sm text-gray-600 mt-1">Aumentó 1,093 esta semana</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="text-sm text-gray-500 font-medium">Ingresos</h2>
+                    <span class="rounded-full bg-green-100 text-green-800 px-2 py-0.5 text-xs font-medium">+8%</span>
+                </div>
+                <p class="text-3xl font-bold">$24,780</p>
+                <p class="text-sm text-gray-600 mt-1">$2,567 más que el mes pasado</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="text-sm text-gray-500 font-medium">Sesiones Activas</h2>
+                    <span class="rounded-full bg-red-100 text-red-800 px-2 py-0.5 text-xs font-medium">-3%</span>
+                </div>
+                <p class="text-3xl font-bold">1,342</p>
+                <p class="text-sm text-gray-600 mt-1">42 menos que ayer</p>
+            </article>
+            <article class="bg-white rounded-lg shadow-sm p-6">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <h2 class="text-sm text-gray-500 font-medium">Tasa de Conversión</h2>
+                    <span class="rounded-full bg-green-100 text-green-800 px-2 py-0.5 text-xs font-medium">+5%</span>
+                </div>
+                <p class="text-3xl font-bold">24.8%</p>
+                <p class="text-sm text-gray-600 mt-1">1.2% más que el promedio</p>
+            </article>
+        </section>
+
+        <!-- Tarjetas con gráficas -->
+        <section class="grid grid-cols-2 gap-8" aria-label="Gráficas del dashboard">
+            <article class="bg-white rounded-lg shadow-sm p-6 min-w-0">
+                <h2 class="text-lg font-semibold mb-6">Crecimiento de Usuarios</h2>
+                <div class="relative h-80">
+                    <canvas id="lineChart" role="img" aria-label="Comparación mensual de usuarios de 2024 y 2023"></canvas>
+                </div>
+            </article>
+            <article class="bg-white rounded-lg shadow-sm p-6 min-w-0">
+                <h2 class="text-lg font-semibold mb-6">Ingresos Mensuales</h2>
+                <div class="relative h-80">
+                    <canvas id="barChart" role="img" aria-label="Ingresos mensuales de 2024"></canvas>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        // Datos para la gráfica de línea
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                datasets: [{
+                    label: 'Usuarios 2024',
+                    data: [5000, 5500, 6000, 6200, 6800, 7200, 7500, 8000, 8249, 8500, 8800, 9100],
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.3,
+                    fill: true
+                }, {
+                    label: 'Usuarios 2023',
+                    data: [4000, 4200, 4500, 4800, 5100, 5400, 5600, 5900, 6200, 6500, 6800, 7000],
+                    borderColor: 'rgb(107, 114, 128)',
+                    backgroundColor: 'rgba(107, 114, 128, 0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: { y: { beginAtZero: true, max: 10000, ticks: { stepSize: 1000 } } }
+            }
+        });
+
+        // Datos para la gráfica de barras
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                datasets: [{
+                    label: 'Ingresos 2024 ($)',
+                    data: [15000, 16500, 18000, 19500, 21000, 22500, 23000, 24000, 24780, 26000, 27500, 29000],
+                    backgroundColor: 'rgba(59, 130, 246, 0.8)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: { y: { beginAtZero: true, max: 30000, ticks: { stepSize: 5000 } } }
+            }
+        });
+    </script>
+</body>
+</html>
